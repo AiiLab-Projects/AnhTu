@@ -24,7 +24,8 @@
     "dir": "/audio/vi",
     "ext": "wav",
     "engine": "piper",
-    "model": "vi_VN-vais1000-medium"
+    "model": "vi_VN-vais1000-medium",
+    "hidden": true
   },
   {
     "id": "hue-huonggiang",

@@ -34,7 +34,7 @@ Remote: `AiiLab-Projects/AnhTu`.
 | `src/components/` | UI; các component tương tác là `"use client"` |
 | `src/lib/progress.ts` | Tiến độ lưu `localStorage` khoá `co-tu-progress` |
 | `src/lib/speech.ts` | Phát giọng đọc (ghi âm → dự phòng giọng mặc định → Web Speech API) + nhật ký `co-tu-voice-log` |
-| `src/lib/voice-catalog.json` | Danh mục giọng ghi âm; phần tử **đầu tiên là giọng mặc định** |
+| `src/lib/voice-catalog.json` | Danh mục giọng ghi âm; phần tử **đầu tiên là giọng mặc định**; `"hidden": true` = không cho chọn (Piper: tiếng lẻ bị cắt cụt, chỉ làm dự phòng) |
 | `src/lib/voice-clips.json` | **Sinh tự động** — map chữ → mã băm; file là `<dir>/<hash>.<ext>` của từng giọng |
 | `public/audio/vi/` | Piper vais1000: WAV ở gốc (~18 MB). Vbee: `<id>/*.mp3` mono 32 kbps. Giữ `CREDITS.txt` |
 | `src/app/globals.css` | Gần như toàn bộ style (class tự đặt, Tailwind chỉ phụ) |

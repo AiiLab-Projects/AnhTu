@@ -4,9 +4,12 @@ import voiceCatalog from "./voice-catalog.json";
 export type RecordedVoice = (typeof voiceCatalog)[number];
 export type VoiceLogEntry = { at: number; text: string; source: string; ok: boolean; note?: string };
 
-export const recordedVoices: RecordedVoice[] = voiceCatalog;
+// Giọng có `hidden` không hiện trong danh sách chọn. Piper đọc tiếng lẻ (a, bà, ui…) bị cắt cụt chỉ ~0,2 giây,
+// nên chỉ còn làm dự phòng cho câu mới chưa kịp sinh giọng Vbee.
+export const recordedVoices: RecordedVoice[] = voiceCatalog.filter((voice) => !voice.hidden);
 const DEFAULT_VOICE = recordedVoices[0];
-const PIPER_VOICE = recordedVoices.find((voice) => voice.id === "piper-vais1000");
+const PIPER_VOICE = voiceCatalog.find((voice) => voice.id === "piper-vais1000");
+const HIDDEN_VOICE_IDS = new Set(voiceCatalog.filter((voice) => voice.hidden).map((voice) => voice.id));
 const clips = voiceClips as Record<string, string>;
 
 const VOICE_KEY = "co-tu-voice";
@@ -41,7 +44,7 @@ const logListeners = new Set<() => void>();
 export function getVoicePreference() {
   if (typeof window === "undefined") return DEFAULT_VOICE.id;
   const saved = safeGet(VOICE_KEY);
-  return !saved || saved === "default" || saved === "vietnamese" ? DEFAULT_VOICE.id : saved;
+  return !saved || saved === "default" || saved === "vietnamese" || HIDDEN_VOICE_IDS.has(saved) ? DEFAULT_VOICE.id : saved;
 }
 
 const voiceListeners = new Set<() => void>();
