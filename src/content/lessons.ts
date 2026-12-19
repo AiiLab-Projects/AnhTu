@@ -361,8 +361,178 @@ export const lessons: Lesson[] = [
     game: { prompt: "Trong truyện, ai mua dưa? Bấm vào tranh đó.", options: [{ word: "Rùa", emoji: "🐢" }, { word: "Thỏ", emoji: "🐰" }, { word: "Cua", emoji: "🦀" }], answer: 1, explanation: "Đúng rồi, thỏ mua dưa." },
     check: { question: "Tiếng nào có chữ th và vần ưa?", options: ["thưa", "thỏ", "mưa"], answer: 0, explanation: "Tiếng thưa có chữ th và vần ưa." },
   },
+  // Bốn bài học vần tiếp theo: ui, ưi → ao, eo → au, âu, êu → iu, ưu. Cô Tú soạn lại theo bộ slide bài 41–44;
+  // truyện và câu đọc là câu mới, không chép văn bản hay tranh của sách giáo khoa.
   {
-    slug: "nguyen-am-phu-am", number: 10, title: "Nguyên âm và phụ âm là gì?",
+    slug: "bai-10-ui-ui", number: 10, title: "ui, ưi",
+    summary: "Học hai vần ui và ưi, đọc núi, túi, gửi, ngửi.",
+    icon: "⛰️", tone: "pink", category: "Học vần lớp 1", grade: 1,
+    intro: "Em học hai vần ui và ưi. Vần ui có trong tiếng núi, túi. Vần ưi có trong tiếng gửi, ngửi. Em nhìn kĩ chữ ư có dấu móc nhé!",
+    letterCard: {
+      letters: [{ upper: "Ui", lower: "ui", say: "ui" }, { upper: "Ưi", lower: "ưi", say: "ưi" }],
+      tip: "Hai vần đều kết thúc bằng chữ i. Vần ưi có thêm dấu móc nhỏ ở chữ ư.",
+    },
+    pictureWords: {
+      title: "Núi, túi, bụi cỏ, ngửi", focus: ["u", "ú", "ụ", "ư", "ử", "i"],
+      note: "Vần ui và vần ưi được tô màu nổi bật. Em tìm xem chữ nào có dấu móc nhé.",
+      words: [{ word: "núi", emoji: "⛰️" }, { word: "túi", emoji: "👜" }, { word: "bụi cỏ", emoji: "🌿" }, { word: "ngửi", emoji: "👃" }],
+    },
+    story: {
+      title: "Thư gửi bà", note: "Chân núi là chỗ thấp nhất, ở dưới cùng của ngọn núi.",
+      frames: [
+        { scene: "👧✉️", text: "Bé gửi thư cho bà." },
+        { scene: "⛰️🏡", text: "Nhà bà ở chân núi." },
+        { scene: "👵🌸", text: "Bà đọc thư, bà vui lắm." },
+        { scene: "👵🎁", text: "Bà gửi cho bé một túi na." },
+      ],
+      retell: ["Bé gửi gì cho bà?", "Nhà bà ở đâu?", "Đọc thư xong, bà thấy thế nào?", "Bà gửi gì cho bé?"],
+    },
+    points: [
+      { title: "Vần ui", body: "Vần ui có chữ u đứng trước, chữ i đứng sau. Em đọc u rồi lướt nhẹ sang i.", example: "ui · núi · túi · bụi cỏ" },
+      { title: "Vần ưi", body: "Vần ưi có chữ ư đứng trước, chữ i đứng sau. Chữ ư có dấu móc.", example: "ưi · gửi · ngửi · cửi" },
+      { title: "So sánh ui và ưi", body: "Nhìn chữ đầu vần: không có dấu móc là ui, có dấu móc là ưi.", example: "túi · gửi · núi · ngửi" },
+      { title: "Nói lời xin phép", body: "Khi muốn đi đâu hay mượn đồ, em xin phép người lớn thật lễ phép.", example: "Mẹ ơi, con xin phép ra sân chơi ạ." },
+    ],
+    findLetter: {
+      title: "Tìm trứng cho ngỗng",
+      note: "Ngỗng chỉ nhận trứng ghi tiếng có vần ưi. Em bấm chọn các trứng đó rồi bấm Kiểm tra nhé.",
+      letter: "ưi", goal: "các tiếng có vần ưi",
+      words: [
+        { word: "gửi", has: true }, { word: "núi", has: false }, { word: "ngửi", has: true }, { word: "túi", has: false },
+        { word: "cửi", has: true }, { word: "mũi", has: false }, { word: "vui", has: false },
+      ],
+    },
+    game: { prompt: "Bấm vào tranh có vần ưi.", options: [{ word: "núi", emoji: "⛰️" }, { word: "ngửi", emoji: "👃" }, { word: "túi", emoji: "👜" }], answer: 1, explanation: "Đúng rồi, ngửi có vần ưi." },
+    check: { question: "Tiếng nào có vần ưi?", options: ["túi", "gửi", "núi"], answer: 1, explanation: "Tiếng gửi có vần ưi và dấu hỏi." },
+  },
+  {
+    slug: "bai-11-ao-eo", number: 11, title: "ao, eo",
+    summary: "Học hai vần ao và eo, đọc sao, táo, kẹo, mèo.",
+    icon: "⭐", tone: "orange", category: "Học vần lớp 1", grade: 1,
+    intro: "Em học hai vần ao và eo. Vần ao có trong tiếng sao, táo. Vần eo có trong tiếng kẹo, mèo. Em nhìn kĩ chữ đứng đầu vần nhé!",
+    letterCard: {
+      letters: [{ upper: "Ao", lower: "ao", say: "ao" }, { upper: "Eo", lower: "eo", say: "eo" }],
+      tip: "Hai vần đều kết thúc bằng chữ o. Vần ao viết chữ a trước, vần eo viết chữ e trước.",
+    },
+    pictureWords: {
+      title: "Sao, táo, kẹo, mèo", focus: ["a", "á", "e", "ẹ", "è", "o"],
+      note: "Vần ao và vần eo được tô màu nổi bật. Em đọc chậm từng tiếng nhé.",
+      words: [{ word: "sao", emoji: "⭐" }, { word: "táo", emoji: "🍎" }, { word: "kẹo", emoji: "🍬" }, { word: "mèo", emoji: "🐱" }],
+    },
+    story: {
+      title: "Mèo và sáo", note: "Véo von là tiếng hót cao, trong và nghe rất vui tai.",
+      frames: [
+        { scene: "🌳🐦", text: "Trên cây cao, chú sáo hót véo von." },
+        { scene: "🐱🌳", text: "Mèo con nghe thấy, leo lên cây." },
+        { scene: "🐦💨", text: "Sáo sợ quá, bay vụt đi." },
+        { scene: "🐱💬", text: "Mèo gọi: Sáo ơi, mình chỉ muốn nghe hát thôi!" },
+      ],
+      retell: ["Chú sáo đang làm gì?", "Mèo con làm gì?", "Vì sao sáo bay đi?", "Mèo con muốn gì?"],
+    },
+    points: [
+      { title: "Vần ao", body: "Vần ao có chữ a đứng trước, chữ o đứng sau. Em mở miệng đọc a rồi tròn môi sang o.", example: "ao · sao · táo · chào" },
+      { title: "Vần eo", body: "Vần eo có chữ e đứng trước, chữ o đứng sau. Em đọc e rồi tròn môi sang o.", example: "eo · kẹo · mèo · leo" },
+      { title: "So sánh ao và eo", body: "Hai vần cùng có chữ o ở cuối. Em nhìn chữ đứng trước là a hay e.", example: "táo · kẹo · chào · mèo" },
+      { title: "Nói về loài chim", body: "Em kể tên một loài chim em thích và nói vì sao.", example: "Em thích chim sáo vì sáo hót hay." },
+    ],
+    findLetter: {
+      title: "Tìm trứng cho ngỗng",
+      note: "Ngỗng chỉ nhận trứng ghi tiếng có vần eo. Em bấm chọn các trứng đó rồi bấm Kiểm tra nhé.",
+      letter: "eo", goal: "các tiếng có vần eo",
+      words: [
+        { word: "kẹo", has: true }, { word: "sao", has: false }, { word: "mèo", has: true }, { word: "leo", has: true },
+        { word: "táo", has: false }, { word: "chào", has: false }, { word: "dẻo", has: true }, { word: "dao", has: false },
+      ],
+    },
+    game: { prompt: "Bấm vào tranh có vần ao.", options: [{ word: "mèo", emoji: "🐱" }, { word: "táo", emoji: "🍎" }, { word: "kẹo", emoji: "🍬" }], answer: 1, explanation: "Đúng rồi, táo có vần ao." },
+    check: { question: "Tiếng nào có vần eo?", options: ["sao", "kẹo", "táo"], answer: 1, explanation: "Tiếng kẹo có vần eo và dấu nặng." },
+  },
+  {
+    slug: "bai-12-au-au-eu", number: 12, title: "au, âu, êu",
+    summary: "Học ba vần au, âu, êu, đọc rau, trâu, cầu, lều.",
+    icon: "🐃", tone: "blue", category: "Học vần lớp 1", grade: 1,
+    intro: "Em học ba vần au, âu và êu. Vần au có trong tiếng rau. Vần âu có trong tiếng trâu, cầu. Vần êu có trong tiếng lều, kêu. Em nhìn kĩ dấu mũ nhé!",
+    letterCard: {
+      letters: [{ upper: "Au", lower: "au", say: "au" }, { upper: "Âu", lower: "âu", say: "âu" }, { upper: "Êu", lower: "êu", say: "êu" }],
+      tip: "Ba vần đều kết thúc bằng chữ u. Nhìn chữ đứng trước: a, â có dấu mũ hay ê có dấu mũ.",
+    },
+    pictureWords: {
+      title: "Rau, trâu, cầu, lều", focus: ["a", "â", "ầ", "ê", "ề", "u"],
+      note: "Vần au, âu, êu được tô màu nổi bật. Em tìm xem chữ nào có dấu mũ nhé.",
+      words: [{ word: "rau", emoji: "🥬" }, { word: "trâu", emoji: "🐃" }, { word: "cầu", emoji: "🌉" }, { word: "lều", emoji: "⛺" }],
+    },
+    story: {
+      title: "Gấu con đi chợ", note: "Ộp ộp là tiếng kêu của chú ếch.",
+      frames: [
+        { scene: "🐻🧺", text: "Gấu con đi chợ mua rau." },
+        { scene: "🐻🌉", text: "Gấu đi qua cây cầu nhỏ." },
+        { scene: "🐸🎶", text: "Ếch ngồi bên bờ, kêu ộp ộp." },
+        { scene: "🐻🥬🏡", text: "Gấu mang rau về, mẹ khen gấu giỏi." },
+      ],
+      retell: ["Gấu con đi đâu?", "Gấu đi qua chỗ nào?", "Gấu nghe thấy tiếng gì?", "Về nhà, mẹ nói gì với gấu?"],
+    },
+    points: [
+      { title: "Vần au", body: "Vần au có chữ a đứng trước, chữ u đứng sau.", example: "au · rau · cau · tàu" },
+      { title: "Vần âu", body: "Vần âu có chữ â đứng trước, chữ u đứng sau. Chữ â có dấu mũ.", example: "âu · trâu · gấu · cầu" },
+      { title: "Vần êu", body: "Vần êu có chữ ê đứng trước, chữ u đứng sau. Chữ ê có dấu mũ.", example: "êu · lều · kêu · rêu" },
+      { title: "So sánh au, âu, êu", body: "Ba vần cùng có chữ u ở cuối. Em nhìn chữ đứng trước để đọc cho đúng.", example: "sau · sâu · sếu" },
+    ],
+    findLetter: {
+      title: "Tìm trứng cho ngỗng",
+      note: "Ngỗng chỉ nhận trứng ghi tiếng có vần âu. Em bấm chọn các trứng đó rồi bấm Kiểm tra nhé.",
+      letter: "âu", goal: "các tiếng có vần âu",
+      words: [
+        { word: "trâu", has: true }, { word: "rau", has: false }, { word: "gấu", has: true }, { word: "kêu", has: false },
+        { word: "cầu", has: true }, { word: "tàu", has: false }, { word: "sâu", has: true }, { word: "lều", has: false },
+      ],
+    },
+    game: { prompt: "Bấm vào tranh có vần êu.", options: [{ word: "rau", emoji: "🥬" }, { word: "lều", emoji: "⛺" }, { word: "trâu", emoji: "🐃" }], answer: 1, explanation: "Đúng rồi, lều có vần êu." },
+    check: { question: "Tiếng nào có vần au?", options: ["trâu", "rau", "kêu"], answer: 1, explanation: "Tiếng rau có vần au." },
+  },
+  {
+    slug: "bai-13-iu-uu", number: 13, title: "iu, ưu",
+    summary: "Học hai vần iu và ưu, đọc rìu, líu lo, cừu, nghỉ hưu.",
+    icon: "🐑", tone: "purple", category: "Học vần lớp 1", grade: 1,
+    intro: "Em học hai vần iu và ưu. Vần iu có trong tiếng rìu, líu lo. Vần ưu có trong tiếng cừu, lựu. Em nhìn kĩ chữ ư có dấu móc nhé!",
+    letterCard: {
+      letters: [{ upper: "Iu", lower: "iu", say: "iu" }, { upper: "Ưu", lower: "ưu", say: "ưu" }],
+      tip: "Hai vần đều kết thúc bằng chữ u. Vần iu viết chữ i trước, vần ưu viết chữ ư có dấu móc trước.",
+    },
+    pictureWords: {
+      title: "Rìu, líu lo, cừu, nghỉ hưu", focus: ["i", "ì", "í", "ư", "ừ", "u"],
+      note: "Vần iu và vần ưu được tô màu nổi bật. Em đọc chậm từng tiếng nhé.",
+      words: [{ word: "rìu", emoji: "🪓" }, { word: "líu lo", emoji: "🐦" }, { word: "cừu", emoji: "🐑" }, { word: "nghỉ hưu", emoji: "👵" }],
+    },
+    story: {
+      title: "Bà và đàn cừu", note: "Nghỉ hưu là khi người lớn tuổi thôi đi làm và nghỉ ngơi ở nhà.",
+      frames: [
+        { scene: "👵🏡", text: "Bà đã nghỉ hưu, bà ở quê." },
+        { scene: "👵🐑", text: "Sáng sáng, bà cho đàn cừu ăn cỏ." },
+        { scene: "🌳🐦", text: "Trên cành, chim hót líu lo." },
+        { scene: "👵👧", text: "Bé ngồi nghe bà kể chuyện, lời bà dịu êm." },
+      ],
+      retell: ["Bà ở đâu?", "Sáng sáng, bà làm gì?", "Chim hót thế nào?", "Lời bà kể chuyện ra sao?"],
+    },
+    points: [
+      { title: "Vần iu", body: "Vần iu có chữ i đứng trước, chữ u đứng sau. Em đọc i rồi tròn môi sang u.", example: "iu · rìu · địu · xíu" },
+      { title: "Vần ưu", body: "Vần ưu có chữ ư đứng trước, chữ u đứng sau. Chữ ư có dấu móc.", example: "ưu · cừu · lựu · nghỉ hưu" },
+      { title: "So sánh iu và ưu", body: "Hai vần cùng có chữ u ở cuối. Em nhìn chữ đứng trước là i hay ư.", example: "rìu · cừu · dịu · lựu" },
+      { title: "Nói về bà em", body: "Em kể bà thường làm gì cho em và em yêu bà thế nào.", example: "Bà em hay kể chuyện cho em nghe." },
+    ],
+    findLetter: {
+      title: "Tìm trứng cho ngỗng",
+      note: "Ngỗng chỉ nhận trứng ghi tiếng có vần ưu. Em bấm chọn các trứng đó rồi bấm Kiểm tra nhé.",
+      letter: "ưu", goal: "các tiếng có vần ưu",
+      words: [
+        { word: "cừu", has: true }, { word: "rìu", has: false }, { word: "lựu", has: true }, { word: "hưu", has: true },
+        { word: "xíu", has: false }, { word: "địu", has: false }, { word: "cứu", has: true }, { word: "dịu", has: false },
+      ],
+    },
+    game: { prompt: "Bấm vào tranh có vần iu.", options: [{ word: "cừu", emoji: "🐑" }, { word: "rìu", emoji: "🪓" }, { word: "rau", emoji: "🥬" }], answer: 1, explanation: "Đúng rồi, rìu có vần iu." },
+    check: { question: "Tiếng nào có vần ưu?", options: ["rìu", "cừu", "dịu"], answer: 1, explanation: "Tiếng cừu có vần ưu và dấu huyền." },
+  },
+  {
+    slug: "nguyen-am-phu-am", number: 14, title: "Nguyên âm và phụ âm là gì?",
     summary: "Làm quen với chữ cái và cách ghép chúng thành tiếng.",
     icon: "🔤", tone: "blue", category: "Làm quen chữ cái", grade: 1,
     intro: "Bảng chữ cái tiếng Việt có 29 chữ. Ta sẽ nhận ra chữ ghi nguyên âm và chữ ghi phụ âm để tập đọc tiếng.",
@@ -374,7 +544,7 @@ export const lessons: Lesson[] = [
     check: { question: "Chữ nào là chữ ghi nguyên âm?", options: ["b", "a", "m"], answer: 1, explanation: "Chữ a ghi một nguyên âm." },
   },
   {
-    slug: "nhom-a", number: 11, title: "Nhóm A — A, Ă, Â",
+    slug: "nhom-a", number: 15, title: "Nhóm A — A, Ă, Â",
     summary: "Nhận ra a, ă, â và đọc các tiếng quen thuộc.",
     icon: "🌙", tone: "purple", category: "Nhóm nguyên âm", grade: 1,
     intro: "Ba chữ a, ă, â có hình gần giống nhau. Hãy nhìn dấu trên đầu và nghe cách đọc từng chữ.",
@@ -386,7 +556,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào có chữ ă?", options: ["cá", "trăng", "sân"], answer: 1, explanation: "Tiếng trăng có chữ ă." },
   },
   {
-    slug: "nhom-e", number: 12, title: "Nhóm E — E, Ê",
+    slug: "nhom-e", number: 16, title: "Nhóm E — E, Ê",
     summary: "Đọc e và ê qua những tiếng gần gũi.",
     icon: "🚲", tone: "pink", category: "Nhóm nguyên âm", grade: 1,
     intro: "Chữ ê có thêm dấu mũ so với chữ e. Quan sát và đọc thành tiếng để phân biệt nhé.",
@@ -398,7 +568,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào có chữ ê?", options: ["xe", "em", "ghế"], answer: 2, explanation: "Tiếng ghế có chữ ê." },
   },
   {
-    slug: "nhom-o", number: 13, title: "Nhóm O — O, Ô, Ơ",
+    slug: "nhom-o", number: 17, title: "Nhóm O — O, Ô, Ơ",
     summary: "Phân biệt ba chữ o, ô, ơ bằng hình chữ và tiếng mẫu.",
     icon: "🐄", tone: "orange", category: "Nhóm nguyên âm", grade: 1,
     intro: "O, ô, ơ là ba chữ ghi ba nguyên âm khác nhau. Dấu mũ và dấu móc giúp em nhận ra chúng.",
@@ -410,7 +580,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào có chữ ơ?", options: ["cô", "mơ", "con"], answer: 1, explanation: "Tiếng mơ có chữ ơ với dấu móc." },
   },
   {
-    slug: "nhom-u", number: 14, title: "Nhóm U — U, Ư",
+    slug: "nhom-u", number: 18, title: "Nhóm U — U, Ư",
     summary: "Nhận biết u và ư qua dấu móc và ví dụ.",
     icon: "🧢", tone: "green", category: "Nhóm nguyên âm", grade: 1,
     intro: "U và ư nhìn rất gần nhau. Dấu móc ở bên phải sẽ giúp em tìm chữ ư.",
@@ -422,7 +592,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào có chữ ư?", options: ["thu", "thư", "mũ"], answer: 1, explanation: "Tiếng thư có chữ ư." },
   },
   {
-    slug: "nhom-i-y", number: 15, title: "Nhóm I — I, Y",
+    slug: "nhom-i-y", number: 19, title: "Nhóm I — I, Y",
     summary: "Nhận ra i và y trong những tiếng thường gặp.",
     icon: "🩺", tone: "yellow", category: "Nhóm nguyên âm", grade: 1,
     intro: "I và y đều có thể ghi âm /i/ trong một số tiếng. Cách viết từng từ cần được ghi nhớ khi đọc và viết.",
@@ -434,7 +604,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào viết bằng chữ y?", options: ["đi", "y tá", "bi"], answer: 1, explanation: "Từ y tá bắt đầu bằng chữ y." },
   },
   {
-    slug: "phu-am-dau", number: 16, title: "Phụ âm đầu",
+    slug: "phu-am-dau", number: 20, title: "Phụ âm đầu",
     summary: "Làm quen 17 chữ cái phụ âm và cách chúng đứng đầu tiếng.",
     icon: "🍎", tone: "blue", category: "Phụ âm", grade: 1,
     intro: "Ta cùng nhận diện 17 chữ cái thuộc nhóm phụ âm: b, c, d, đ, g, h, k, l, m, n, p, q, r, s, t, v, x. Một số chữ thường đi cùng chữ khác khi ghi âm đầu.",
@@ -446,7 +616,7 @@ export const lessons: Lesson[] = [
     check: { question: "Chữ đầu của tiếng mèo là gì?", options: ["m", "e", "o"], answer: 0, explanation: "Tiếng mèo bắt đầu bằng chữ m." },
   },
   {
-    slug: "phu-am-b-c-d-d", number: 17, title: "Phụ âm B · C · D · Đ",
+    slug: "phu-am-b-c-d-d", number: 21, title: "Phụ âm B · C · D · Đ",
     summary: "Nghe, đọc và ghép tiếng với b, c, d, đ.",
     icon: "🐐", tone: "purple", category: "Phụ âm", grade: 1,
     intro: "Bốn chữ b, c, d, đ có hình và cách đọc khác nhau. Bấm từng ví dụ để nghe, rồi đọc theo.",
@@ -458,7 +628,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào bắt đầu bằng chữ đ?", options: ["dê", "đèn", "cá"], answer: 1, explanation: "Đèn bắt đầu bằng chữ đ có gạch ngang." },
   },
   {
-    slug: "phu-am-g-h-k-l", number: 18, title: "Phụ âm G · H · K · L",
+    slug: "phu-am-g-h-k-l", number: 22, title: "Phụ âm G · H · K · L",
     summary: "Tập đọc các tiếng mở đầu bằng g, h, k, l.",
     icon: "🐔", tone: "pink", category: "Phụ âm", grade: 1,
     intro: "Cùng nghe bốn chữ đầu g, h, k, l trong những từ quen thuộc. Chữ k thường đứng trước e, ê, i.",
@@ -470,7 +640,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng kẹo bắt đầu bằng chữ nào?", options: ["c", "k", "l"], answer: 1, explanation: "Kẹo bắt đầu bằng chữ k." },
   },
   {
-    slug: "phu-am-m-n-p-q", number: 19, title: "Phụ âm M · N · P · Q",
+    slug: "phu-am-m-n-p-q", number: 23, title: "Phụ âm M · N · P · Q",
     summary: "Học m, n và các cặp chữ thường gặp ph, qu.",
     icon: "🍜", tone: "orange", category: "Phụ âm", grade: 1,
     intro: "M và n thường đứng riêng ở đầu tiếng. Trong từ thông dụng, p hay đi với h, q hay đi với u.",
@@ -482,7 +652,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng quả bắt đầu bằng cặp chữ nào?", options: ["ph", "qu", "ng"], answer: 1, explanation: "Quả bắt đầu bằng qu." },
   },
   {
-    slug: "phu-am-r-s-t-v-x", number: 20, title: "Phụ âm R · S · T · V · X",
+    slug: "phu-am-r-s-t-v-x", number: 24, title: "Phụ âm R · S · T · V · X",
     summary: "Hoàn thành nhóm chữ phụ âm qua năm chữ cuối.",
     icon: "🐘", tone: "green", category: "Phụ âm", grade: 1,
     intro: "Cùng đọc r, s, t, v, x qua các tiếng quen. Em hãy nghe mẫu rồi đọc lại thật rõ.",
@@ -494,7 +664,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào bắt đầu bằng x?", options: ["sách", "xe", "rau"], answer: 1, explanation: "Xe bắt đầu bằng chữ x." },
   },
   {
-    slug: "phu-am-ghep", number: 21, title: "Phụ âm ghép",
+    slug: "phu-am-ghep", number: 25, title: "Phụ âm ghép",
     summary: "Đọc các tổ hợp chữ đầu như ch, nh, ph, th và qu.",
     icon: "🐇", tone: "yellow", category: "Phụ âm", grade: 1,
     intro: "Một số tiếng bắt đầu bằng hai hoặc ba chữ viết liền. Hãy nhìn cả nhóm chữ trước khi đọc.",
@@ -506,7 +676,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào bắt đầu bằng nh?", options: ["nhà", "chó", "thỏ"], answer: 0, explanation: "Nhà bắt đầu bằng nh." },
   },
   {
-    slug: "dau-thanh-la-gi", number: 22, title: "Dấu thanh là gì?",
+    slug: "dau-thanh-la-gi", number: 26, title: "Dấu thanh là gì?",
     summary: "Khám phá vì sao đổi thanh có thể làm đổi nghĩa của tiếng.",
     icon: "🎼", tone: "blue", category: "Dấu thanh", grade: 1,
     intro: "Tiếng Việt có sáu thanh. Thanh ngang không có dấu viết; năm thanh còn lại có dấu thanh.",
@@ -518,7 +688,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào có dấu sắc?", options: ["ma", "má", "mà"], answer: 1, explanation: "Má mang dấu sắc." },
   },
   {
-    slug: "sau-dau-thanh", number: 23, title: "6 Dấu thanh",
+    slug: "sau-dau-thanh", number: 27, title: "6 Dấu thanh",
     summary: "Học sáu thanh: ngang, huyền, sắc, hỏi, ngã, nặng.",
     icon: "🎵", tone: "purple", category: "Dấu thanh", grade: 1,
     intro: "Có sáu thanh nhưng chỉ năm dấu thanh được viết: huyền, sắc, hỏi, ngã, nặng. Thanh ngang không ghi dấu.",
@@ -530,7 +700,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào mang dấu nặng?", options: ["má", "mạ", "mã"], answer: 1, explanation: "Mạ có dấu nặng ở dưới." },
   },
   {
-    slug: "quy-tac-chinh-ta", number: 24, title: "Quy tắc chính tả c/k, g/gh, ng/ngh",
+    slug: "quy-tac-chinh-ta", number: 28, title: "Quy tắc chính tả c/k, g/gh, ng/ngh",
     summary: "Nhớ cách viết k, gh, ngh trước e, ê, i.",
     icon: "✍️", tone: "pink", category: "Chính tả", grade: 2,
     intro: "Trước e, ê, i, ta thường dùng k, gh, ngh để ghi những âm đầu tương ứng. Hãy học qua từ mẫu.",
@@ -542,7 +712,7 @@ export const lessons: Lesson[] = [
     check: { question: "Cách viết nào đúng?", options: ["nge", "nghe", "ngê"], answer: 1, explanation: "Trước e, ta viết ngh: nghe." },
   },
   {
-    slug: "ghep-van", number: 25, title: "Ghép vần",
+    slug: "ghep-van", number: 29, title: "Ghép vần",
     summary: "Ghép âm đầu với vần và dấu thanh để đọc tiếng.",
     icon: "🧩", tone: "orange", category: "Luyện đọc", grade: 1,
     intro: "Khi đã biết chữ và dấu, em hãy ghép âm đầu với vần rồi đọc trọn tiếng.",
@@ -554,7 +724,7 @@ export const lessons: Lesson[] = [
     check: { question: "Ghép c + am được tiếng nào?", options: ["cam", "căm", "câm"], answer: 0, explanation: "C cộng vần am tạo tiếng cam." },
   },
   {
-    slug: "van-thuong-gap", number: 26, title: "Vần thường gặp",
+    slug: "van-thuong-gap", number: 30, title: "Vần thường gặp",
     summary: "Luyện đọc an, ăn, ân, on, ơn, ang, ong và nhiều vần khác.",
     icon: "🎈", tone: "green", category: "Luyện đọc", grade: 1,
     intro: "Nhận ra vần giúp em đọc nhanh hơn. Cùng nghe, đọc và tìm vần giống nhau trong các tiếng.",
@@ -566,7 +736,7 @@ export const lessons: Lesson[] = [
     check: { question: "Tiếng nào có vần an?", options: ["lan", "lên", "lơn"], answer: 0, explanation: "Lan có vần an." },
   },
   {
-    slug: "doc-hieu", number: 27, title: "Đọc hiểu",
+    slug: "doc-hieu", number: 31, title: "Đọc hiểu",
     summary: "Đọc đoạn ngắn và trả lời câu hỏi về nội dung.",
     icon: "📖", tone: "yellow", category: "Đọc hiểu", grade: 3,
     intro: "Đọc không chỉ là phát âm đúng. Em còn cần hiểu ai, việc gì và điều gì xảy ra trong đoạn văn.",
@@ -578,7 +748,7 @@ export const lessons: Lesson[] = [
     check: { question: "Trong đoạn đọc, chú mèo tên là gì?", options: ["Lan", "Miu", "Bông"], answer: 1, explanation: "Đoạn văn nói: Mèo tên là Miu." },
   },
   {
-    slug: "tu-vung-theo-chu-de", number: 28, title: "Từ vựng theo chủ đề",
+    slug: "tu-vung-theo-chu-de", number: 32, title: "Từ vựng theo chủ đề",
     summary: "Gọi tên con vật, màu sắc và đồ ăn quanh em.",
     icon: "🖼️", tone: "blue", category: "Từ vựng", grade: 2,
     intro: "Nhóm các từ theo chủ đề giúp em nhớ và dùng từ khi nói, đọc, viết.",
@@ -590,7 +760,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào gọi tên con vật?", options: ["xanh", "mèo", "bánh"], answer: 1, explanation: "Mèo là tên một con vật." },
   },
   {
-    slug: "tu-vung-gia-dinh", number: 29, title: "Từ vựng gia đình",
+    slug: "tu-vung-gia-dinh", number: 33, title: "Từ vựng gia đình",
     summary: "Gọi tên người thân và nói một câu về gia đình.",
     icon: "👨‍👩‍👧‍👦", tone: "purple", category: "Từ vựng", grade: 2,
     intro: "Mỗi gia đình có thể khác nhau. Hãy học cách gọi những người thân quen của em.",
@@ -602,7 +772,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào gọi tên người trong gia đình?", options: ["chị", "bàn", "xanh"], answer: 0, explanation: "Chị là cách gọi một người trong gia đình." },
   },
   {
-    slug: "tu-vung-co-the", number: 30, title: "Từ vựng cơ thể",
+    slug: "tu-vung-co-the", number: 34, title: "Từ vựng cơ thể",
     summary: "Nhận biết và gọi tên các bộ phận cơ thể.",
     icon: "🧍", tone: "pink", category: "Từ vựng", grade: 2,
     intro: "Em hãy chỉ vào bộ phận trên cơ thể mình hoặc tranh minh họa và đọc tên bộ phận đó.",
@@ -614,7 +784,7 @@ export const lessons: Lesson[] = [
     check: { question: "Em dùng bộ phận nào để nghe?", options: ["tai", "chân", "tay"], answer: 0, explanation: "Tai giúp em nghe." },
   },
   {
-    slug: "tu-vung-truong-hoc", number: 31, title: "Từ vựng trường học",
+    slug: "tu-vung-truong-hoc", number: 35, title: "Từ vựng trường học",
     summary: "Đọc tên đồ dùng học tập và đặt câu ngắn.",
     icon: "🎒", tone: "orange", category: "Từ vựng", grade: 2,
     intro: "Lớp học có nhiều đồ vật quen thuộc. Hãy tìm chúng quanh em rồi gọi tên.",
@@ -626,7 +796,7 @@ export const lessons: Lesson[] = [
     check: { question: "Vật nào dùng để viết?", options: ["bút", "cửa", "ghế"], answer: 0, explanation: "Bút là đồ dùng để viết." },
   },
   {
-    slug: "tu-vung-nghe-nghiep", number: 32, title: "Từ vựng nghề nghiệp",
+    slug: "tu-vung-nghe-nghiep", number: 36, title: "Từ vựng nghề nghiệp",
     summary: "Gọi tên một số nghề và công việc của họ.",
     icon: "👷", tone: "green", category: "Từ vựng", grade: 2,
     intro: "Mỗi nghề đều có công việc có ích. Cùng tập nói về những người em gặp trong cuộc sống.",
@@ -638,7 +808,7 @@ export const lessons: Lesson[] = [
     check: { question: "Ai thường khám bệnh cho người bệnh?", options: ["bác sĩ", "phi công", "thợ may"], answer: 0, explanation: "Bác sĩ khám bệnh và chăm sóc sức khỏe." },
   },
   {
-    slug: "thoi-tiet-mua", number: 33, title: "Thời tiết & mùa",
+    slug: "thoi-tiet-mua", number: 37, title: "Thời tiết & mùa",
     summary: "Nói về nắng, mưa, gió và tên các mùa.",
     icon: "🌦️", tone: "yellow", category: "Từ vựng", grade: 2,
     intro: "Quan sát bầu trời hôm nay rồi dùng từ phù hợp để kể về thời tiết. Các vùng ở Việt Nam có đặc điểm mùa khác nhau.",
@@ -650,7 +820,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào nói về thời tiết?", options: ["mưa", "quyển vở", "bác sĩ"], answer: 0, explanation: "Mưa là một hiện tượng thời tiết." },
   },
   {
-    slug: "so-dem-1-20", number: 34, title: "Số đếm 1–20",
+    slug: "so-dem-1-20", number: 38, title: "Số đếm 1–20",
     summary: "Đọc và viết bằng chữ các số từ một đến hai mươi.",
     icon: "🔢", tone: "blue", category: "Giao tiếp", grade: 2,
     intro: "Em hãy vừa đếm đồ vật, vừa đọc tên số bằng tiếng Việt.",
@@ -662,7 +832,7 @@ export const lessons: Lesson[] = [
     check: { question: "Số 15 đọc là gì?", options: ["mười năm", "mười lăm", "năm mươi"], answer: 1, explanation: "15 đọc là mười lăm." },
   },
   {
-    slug: "ngay-thang", number: 35, title: "Ngày tháng",
+    slug: "ngay-thang", number: 39, title: "Ngày tháng",
     summary: "Đọc thứ trong tuần và tháng trong năm.",
     icon: "📅", tone: "purple", category: "Giao tiếp", grade: 2,
     intro: "Biết đọc thứ và ngày tháng giúp em theo dõi lịch học, ngày sinh nhật và các hoạt động gia đình.",
@@ -674,7 +844,7 @@ export const lessons: Lesson[] = [
     check: { question: "Ngày nào đứng sau thứ Hai?", options: ["thứ Ba", "thứ Sáu", "Chủ nhật"], answer: 0, explanation: "Sau thứ Hai là thứ Ba." },
   },
   {
-    slug: "mo-ta-nguoi", number: 36, title: "Mô tả người",
+    slug: "mo-ta-nguoi", number: 40, title: "Mô tả người",
     summary: "Chọn từ chỉ đặc điểm và nói câu lịch sự về một người.",
     icon: "👤", tone: "pink", category: "Nói và viết", grade: 5,
     intro: "Khi tả người, em có thể nói về dáng vẻ, mái tóc hoặc việc làm của họ bằng lời thân thiện.",
@@ -686,7 +856,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào chỉ đặc điểm mái tóc?", options: ["tóc dài", "chạy", "quyển sách"], answer: 0, explanation: "Tóc dài là một đặc điểm có thể dùng khi tả người." },
   },
   {
-    slug: "danh-tu-dong-tu-tinh-tu", number: 37, title: "Danh từ – Động từ – Tính từ",
+    slug: "danh-tu-dong-tu-tinh-tu", number: 41, title: "Danh từ – Động từ – Tính từ",
     summary: "Phân biệt từ gọi tên, từ chỉ hoạt động và từ chỉ đặc điểm.",
     icon: "🧱", tone: "orange", category: "Kiến thức tiếng Việt", grade: 4,
     intro: "Ba nhóm từ này giúp em hiểu câu và chọn từ phù hợp khi viết. Trước tiên hãy nhìn ý nghĩa của từ.",
@@ -698,7 +868,7 @@ export const lessons: Lesson[] = [
     check: { question: "Từ nào chỉ hoạt động?", options: ["bút", "đọc", "xanh"], answer: 1, explanation: "Đọc là một hoạt động." },
   },
   {
-    slug: "dat-cau-hoi", number: 38, title: "Đặt câu hỏi",
+    slug: "dat-cau-hoi", number: 42, title: "Đặt câu hỏi",
     summary: "Tập hỏi bằng ai, gì, ở đâu, khi nào, vì sao, thế nào.",
     icon: "❓", tone: "green", category: "Nói và viết", grade: 3,
     intro: "Khi muốn biết thêm điều gì, em hãy chọn từ hỏi đúng và kết thúc câu bằng dấu hỏi.",
@@ -710,7 +880,7 @@ export const lessons: Lesson[] = [
     check: { question: "Muốn hỏi địa điểm, em dùng từ nào?", options: ["ai", "ở đâu", "vì sao"], answer: 1, explanation: "Ở đâu dùng để hỏi về địa điểm." },
   },
   {
-    slug: "hoi-thoai-co-ban", number: 39, title: "Hội thoại cơ bản",
+    slug: "hoi-thoai-co-ban", number: 43, title: "Hội thoại cơ bản",
     summary: "Chào hỏi, giới thiệu và lắng nghe người đối thoại.",
     icon: "💬", tone: "yellow", category: "Nói và nghe", grade: 2,
     intro: "Một cuộc trò chuyện vui bắt đầu bằng lời chào, câu giới thiệu rõ ràng và sự lắng nghe.",
@@ -722,7 +892,7 @@ export const lessons: Lesson[] = [
     check: { question: "Câu nào là lời giới thiệu bản thân?", options: ["Mình tên là An.", "Quyển sách ở đâu?", "Trời đang mưa."], answer: 0, explanation: "Mình tên là An là câu tự giới thiệu." },
   },
   {
-    slug: "viet-doan-van-ngan", number: 40, title: "Viết đoạn văn ngắn",
+    slug: "viet-doan-van-ngan", number: 44, title: "Viết đoạn văn ngắn",
     summary: "Viết khoảng năm câu giới thiệu bản thân và đọc lại để sửa.",
     icon: "📝", tone: "blue", category: "Luyện viết", grade: 3,
     intro: "Em sẽ viết một đoạn ngắn bằng những câu của chính mình. Có thể viết tên, lớp, sở thích và điều em muốn chia sẻ.",
