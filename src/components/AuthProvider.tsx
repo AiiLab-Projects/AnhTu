@@ -31,7 +31,14 @@ const messages: Record<string, string> = {
   "Email not confirmed": "Em chưa xác nhận email. Hãy mở thư Cô Tú gửi và bấm vào đường dẫn xác nhận.",
   "User already registered": "Email này đã có tài khoản. Em hãy đăng nhập nhé.",
 };
-const friendly = (message: string) => messages[message] ?? (message.includes("Password should be") ? "Mật khẩu cần ít nhất 6 ký tự." : "Có lỗi xảy ra, em thử lại nhé.");
+const friendly = (message: string) => {
+  if (messages[message]) return messages[message];
+  if (message.includes("Password should be")) return "Mật khẩu cần ít nhất 6 ký tự.";
+  // supabase-js báo "Failed to fetch" / "Load failed" / "NetworkError…" khi không tới được máy chủ (mất mạng, dự án Supabase bị tạm dừng).
+  if (/failed to fetch|load failed|networkerror|fetch failed/i.test(message)) return "Chưa kết nối được máy chủ tài khoản. Em kiểm tra mạng rồi thử lại, hoặc báo Cô Tú nhé.";
+  console.warn("[Cô Tú · tài khoản]", message);
+  return "Có lỗi xảy ra, em thử lại nhé.";
+};
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const supabase = getSupabase();
