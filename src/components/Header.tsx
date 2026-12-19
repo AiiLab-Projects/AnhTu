@@ -12,6 +12,10 @@ import {
 import { TeacherAvatar } from "./TeacherAvatar";
 import { Icon, type IconName } from "./Icon";
 import { HeaderAuth } from "./HeaderAuth";
+
+// Tạm ẩn nút Đăng nhập/tài khoản: dự án Supabase đang không hoạt động (đăng ký báo lỗi).
+// Khôi phục Supabase xong thì đổi thành true. Trang /dang-nhap, /dang-ky vẫn còn nếu vào thẳng đường dẫn.
+const SHOW_ACCOUNT = false;
 import { XpBadge } from "./XpBadge";
 
 const navIcons: Record<string, IconName> = { home: "home", book: "book", pencil: "pencil", trophy: "trophy", star: "star", mail: "mail" };
@@ -88,7 +92,7 @@ export function Header() {
 
           <div className="header-tools">
             <XpBadge />
-            <HeaderAuth />
+            {SHOW_ACCOUNT && <HeaderAuth />}
             <button
               className={`tool-button${muted ? " tool-button--muted" : ""}`}
               type="button"
