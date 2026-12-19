@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LessonHero } from "@/components/LessonHero";
-import { LessonFeatured } from "@/components/LessonFeatured";
 import { LessonBrowser } from "@/components/LessonBrowser";
 
 export const metadata: Metadata = {
@@ -13,7 +12,6 @@ export default function LessonsPage() {
     <main className="inner-page lesson-hub">
       <div className="page-container lesson-hub-container">
         <LessonHero />
-        <LessonFeatured />
         <LessonBrowser />
       </div>
     </main>

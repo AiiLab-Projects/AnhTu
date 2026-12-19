@@ -27,7 +27,7 @@ const islands: Island[] = [
     image: "/img/04-tone-island-v2.webp",
     title: "Săn tìm dấu thanh",
     description: "Luyện đọc, nghe và nhận biết các dấu thanh.",
-    href: "/bai-hoc",
+    href: "/bai-hoc?nhom=van-chinh-ta",
     tone: "pink",
   },
   {

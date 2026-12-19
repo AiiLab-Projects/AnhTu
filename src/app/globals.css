@@ -758,7 +758,6 @@ p { margin: 0; line-height: 1.55; }
 .lesson-hero-chip--b { bottom: 10%; right: 2%; color: var(--accent-strong); animation-delay: 1s; }
 
 /* Featured section — tận dụng chung grid của adventure */
-.lesson-featured { margin-top: 36px; }
 
 /* Browser (filter bar + grouped list) */
 .lesson-browser { margin-top: 44px; }
