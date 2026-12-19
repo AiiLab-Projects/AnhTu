@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { siteContent } from "@/content/site";
 import {
   clearVoiceLog, formatVoiceLog, getVietnameseVoices, getVoiceLog, getVoicePreference,
-  isVoiceMuted, recordedVoices, setVoiceMuted, setVoicePreference,
+  isVoiceMuted, recordedVoices, setVoiceMuted, setVoicePreference, subscribeVoicePreference,
   speakVietnamese, subscribeVoiceLog, subscribeVoiceMuted, type VoiceLogEntry,
 } from "@/lib/speech";
 import { TeacherAvatar } from "./TeacherAvatar";
@@ -35,6 +35,8 @@ export function Header() {
     update();
     return subscribeVoiceLog(update);
   }, [voiceOpen]);
+
+  useEffect(() => subscribeVoicePreference(() => setVoiceChoice(getVoicePreference())), []);
 
   useEffect(() => {
     setVoiceChoice(getVoicePreference());

@@ -44,9 +44,21 @@ export function getVoicePreference() {
   return !saved || saved === "default" || saved === "vietnamese" ? DEFAULT_VOICE.id : saved;
 }
 
+const voiceListeners = new Set<() => void>();
+
 export function setVoicePreference(value: string) {
   if (typeof window !== "undefined") safeSet(VOICE_KEY, value);
+  voiceListeners.forEach((listener) => listener());
 }
+
+/** Báo cho các chỗ chọn giọng (header, thanh chọn giọng trong bài) khi giọng được đổi ở chỗ khác. */
+export function subscribeVoicePreference(listener: () => void) {
+  voiceListeners.add(listener);
+  return () => { voiceListeners.delete(listener); };
+}
+
+/** Câu nghe thử giọng — đã có bản ghi âm ở mọi giọng. */
+export const VOICE_SAMPLE = "Chào em, cô là Cô Tú. Chúng mình cùng học tiếng Việt nhé!";
 
 function safeGet(key: string) {
   try { return localStorage.getItem(key); } catch { return null; }

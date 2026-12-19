@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { lessonIntroSpeech, lessons, type Lesson } from "@/content/lessons";
 import { LessonCheck } from "@/components/LessonCheck";
 import { SpeakButton } from "@/components/SpeakButton";
+import { VoicePicker } from "@/components/VoicePicker";
 import { LetterCard } from "@/components/LetterCard";
 import { PictureWords } from "@/components/PictureWords";
 import { StoryBoard } from "@/components/StoryBoard";
@@ -60,7 +61,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               <span className={`lesson-card-icon lesson-card--${lesson.tone}`} aria-hidden="true">{lesson.icon}</span>
               <div><span className="page-eyebrow">Bài {lesson.number} · {lesson.category}</span><h1>{lesson.title}</h1><p>{lesson.intro}</p></div>
             </div>
-            <div className="lesson-listen-main"><SpeakButton text={lessonIntroSpeech(lesson)} label="Nghe Cô Tú đọc" /></div>
+            <div className="lesson-listen-main"><SpeakButton text={lessonIntroSpeech(lesson)} label="Nghe Cô Tú đọc" /><VoicePicker /></div>
             <nav className="lesson-steps" aria-label="Các phần của bài">
               {steps.map((step, index) => (
                 <a key={step.id} href={`#${step.id}`} className="lesson-step">

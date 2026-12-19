@@ -163,7 +163,21 @@ p { margin: 0; line-height: 1.55; }
 }
 .tool-button:hover { transform: translateY(-2px); background: #e4dafd; }
 .tool-button--muted { background: #fff; color: var(--muted); border: 2px solid var(--line); }
-.tool-button--settings { display: none; } /* dự phòng, hiện chưa dùng — double-click vào nút loa để mở modal */
+.tool-button--settings { display: none; } /* dự phòng, hiện chưa dùng — double-click vào nút loa để mở modal; chọn giọng nhanh ở VoicePicker trong bài học */
+
+/* Hàng chọn giọng ngay dưới nút "Nghe Cô Tú đọc" trong bài học */
+.voice-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.voice-picker-label { font-size: .82rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.voice-chip {
+  display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15;
+  padding: 6px 12px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink, #1a2240);
+  cursor: pointer; transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.voice-chip strong { font-size: .85rem; }
+.voice-chip small { font-size: .7rem; color: var(--muted); }
+.voice-chip:hover { transform: translateY(-2px); border-color: var(--primary-strong); }
+.voice-chip--active { border-color: var(--primary-strong); background: var(--primary-soft); }
+.voice-chip:focus-visible { outline: 3px solid var(--primary-strong); outline-offset: 2px; }
 .menu-toggle { display: none; }
 
 /* === Home page === */
@@ -1453,6 +1467,7 @@ p { margin: 0; line-height: 1.55; }
 
 @media (prefers-reduced-motion: reduce) {
   .word-game-visual-emoji, .word-game-visual-spark { animation: none; }
+  .voice-chip:hover { transform: none; }
   .word-game--v3 .word-slot--filled, .word-game--v3 .word-slots--correct .word-slot--filled { animation: none; }
   .word-slots--shake { animation: none; }
 }
